@@ -168,6 +168,14 @@ const COMPANY_CONFIG = {
    * Correct scrolling position upon page load for URLs containing hash links.
    */
   window.addEventListener('load', function (e) {
+    if (document.body.classList.contains('index-page')) {
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      return;
+    }
+
     if (window.location.hash) {
       if (document.querySelector(window.location.hash)) {
         setTimeout(() => {
