@@ -2717,3 +2717,17 @@ section {
     font-size: 22px;
   }
 }
+
+.stats-item .purecounter::after {
+    content: "+";
+    display: inline;
+}
+
+.support-counter::after {
+    content: "24/7";
+    display: inline;
+}
+
+body.index-page:not(.scrolled) .header {
+  --background-color: rgba(21, 34, 43, 0.92);
+}
